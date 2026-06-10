@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Thailand Survival Checklist 🇹🇭</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#00b894,#0984e3);
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+.progress{
+    width:100%;
+    height:30px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#00b894,#55efc4);
+    transition:0.5s;
+}
+
+.item{
+    padding:12px;
+    margin:6px 0;
+    background:#f5f5f5;
+    border-radius:10px;
+}
+
+.item:hover{
+    background:#e9ecef;
+}
+
+#advice{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:#fff3cd;
+    font-weight:bold;
+}
+
+#goodboy{
+    margin-top:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+#submitBtn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#00b894;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+#submitBtn:hover{
+    opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🇹🇭 THAILAND SURVIVAL CHECKLIST 🇹🇭</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<h2 id="percent">0% Complete</h2>
+
+<h2>📄 Documents</h2>
+
+<div class="item"><input type="checkbox"> Passport</div>
+<div class="item"><input type="checkbox"> Flight Ticket</div>
+<div class="item"><input type="checkbox"> Hotel Booking</div>
+<div class="item"><input type="checkbox"> Return Flight</div>
+<div class="item"><input type="checkbox"> Thailand Digital Arrival Card (TDAC)</div>
+
+<h2>📱 Phone</h2>
+
+<div class="item"><input type="checkbox"> Buy eSIM</div>
+<div class="item"><input type="checkbox"> Download Google Maps</div>
+<div class="item"><input type="checkbox"> Download Google Translate</div>
+
+<h2>💰 Money</h2>
+
+<div class="item"><input type="checkbox"> Exchange THB</div>
+<div class="item"><input type="checkbox"> Emergency Cash</div>
+
+<h2>🔋 Electronics</h2>
+
+<div class="item"><input type="checkbox"> Charger</div>
+<div class="item"><input type="checkbox"> Power Bank</div>
+<div class="item"><input type="checkbox"> Charging Cable</div>
+<div class="item"><input type="checkbox"> Earphones</div>
+
+<h2>👕 Packing</h2>
+
+<div class="item"><input type="checkbox"> Shirts</div>
+<div class="item"><input type="checkbox"> Pants / Shorts</div>
+<div class="item"><input type="checkbox"> Underwear</div>
+<div class="item"><input type="checkbox"> Slippers</div>
+<div class="item"><input type="checkbox"> Sunglasses</div>
+<div class="item"><input type="checkbox"> Toothbrush</div>
+<div class="item"><input type="checkbox"> Toothpaste</div>
+
+<h2>🛫 Before Leaving Home</h2>
+
+<div class="item"><input type="checkbox"> Passport In Bag</div>
+<div class="item"><input type="checkbox"> Wallet</div>
+<div class="item"><input type="checkbox"> Phone</div>
+
+<button id="submitBtn">🚀 SUBMIT CHECKLIST</button>
+
+<div id="advice">
+🇹🇭 Thailand is calling...
+</div>
+
+<div id="goodboy"></div>
+
+</div>
+
+<script>
+
+const checks=document.querySelectorAll("input[type='checkbox']");
+const advice=document.getElementById("advice");
+
+function update(){
+
+let total=checks.length;
+let checked=0;
+
+checks.forEach(c=>{
+if(c.checked) checked++;
+});
+
+let percent=Math.round((checked/total)*100);
+
+document.getElementById("bar").style.width=percent+"%";
+document.getElementById("percent").innerHTML=percent+"% Complete";
+
+if(percent<100){
+advice.innerHTML="🇹🇭 Thailand is calling...";
+}
+
+localStorage.setItem(
+"thaiTrip",
+JSON.stringify([...checks].map(c=>c.checked))
+);
+
+}
+
+const saved=JSON.parse(localStorage.getItem("thaiTrip"));
+
+if(saved){
+checks.forEach((c,i)=>{
+c.checked=saved[i];
+});
+}
+
+checks.forEach(c=>{
+c.addEventListener("change",update);
+});
+
+document.getElementById("submitBtn").addEventListener("click",()=>{
+
+let total=checks.length;
+let checked=0;
+
+checks.forEach(c=>{
+if(c.checked) checked++;
+});
+
+if(checked<total){
+
+document.getElementById("goodboy").innerHTML=
+"❌ TAK GET READY LAGI KE SIAL, KIMAK PUNYA BUDAK";
+
+}
+else{
+
+document.getElementById("goodboy").innerHTML=
+"✅ MANTOL, NANTI AFFIQ HISAP SAMPAI BIRU 💙";
+
+confetti({
+particleCount:500,
+spread:180
+});
+
+}
+
+});
+
+update();
+
+</script>
+
+</body>
+</html>
