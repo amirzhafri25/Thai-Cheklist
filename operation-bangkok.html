@@ -1,0 +1,155 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇹🇭 Operation Bangkok 2026</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#00b894,#0984e3);
+margin:0;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+}
+
+h1,h2{
+text-align:center;
+}
+
+select{
+width:100%;
+padding:12px;
+font-size:18px;
+margin-bottom:20px;
+}
+
+button{
+width:100%;
+padding:15px;
+font-size:18px;
+background:#00b894;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.card{
+background:#f5f5f5;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🇹🇭 OPERATION BANGKOK 2026</h1>
+
+<h2>Who Are You?</h2>
+
+<select id="player">
+<option value="">Select Your Name</option>
+<option>Amir</option>
+<option>Affiq</option>
+<option>Izzmir</option>
+<option>Nabil</option>
+<option>Venka</option>
+<option>Izzat</option>
+<option>Qamal</option>
+<option>Syamie</option>
+<option>Danial</option>
+<option>Huzai</option>
+<option>Mang</option>
+</select>
+
+<button onclick="joinMission()">
+🚀 JOIN MISSION
+</button>
+
+<div class="card">
+<h3>Selected Player</h3>
+<div id="selected">Nobody Selected</div>
+</div>
+
+<div class="card">
+<h3>Status</h3>
+<div id="status">Waiting...</div>
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+setDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA8KCaGocCubidTTZJYgHSBGjWjcFBV5RI",
+  authDomain: "thailand-is-calling.firebaseapp.com",
+  projectId: "thailand-is-calling",
+  storageBucket: "thailand-is-calling.firebasestorage.app",
+  messagingSenderId: "108775464193",
+  appId: "1:108775464193:web:f38474f1bed00796c94f00",
+  measurementId: "G-LR4PK9T3C7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.joinMission = async function(){
+
+const player =
+document.getElementById("player").value;
+
+if(player===""){
+alert("Select your name first");
+return;
+}
+
+document.getElementById("selected").innerHTML =
+player;
+
+await setDoc(
+doc(db,"player",player),
+{
+name:player,
+joined:true,
+timestamp:new Date().toISOString()
+}
+);
+
+document.getElementById("status").innerHTML =
+"✅ Saved to Firebase";
+
+}
+
+</script>
+
+</body>
+</html>
+```
